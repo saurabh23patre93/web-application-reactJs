@@ -3,19 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title> 
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        form {
+            border: 1px solid black;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px rgba(24, 18, 18, 0.3);
+            width: 300px;
+            margin: 20px auto;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #bdb2b2;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #9f8a8a;
+            margin-top: 20px;
+        }
+    </style>
+    <script src="../node_modules/react/umd/react.development.js"></script>
+    <script src="../node_modules/react-dom/umd/react-dom.development.js"></script>
+    <script src="../node_modules/@babel/standalone/babel.min.js"></script>
     <Script type="text/babel">
+
+        function Login() {
+            return (
+                <form>
+                    <h1>Login Page</h1>
+                    <dl>
+                        <dt>Username</dt>
+                        <dd><input type="text" name="username" /></dd>
+                        <dt>Password</dt>
+                        <dd><input type="password" name="password" /></dd>
+                    </dl>
+                </form>
+            );
+        }
+
+        const Navbar = () => {
+            return (
+                <nav>
+                    <a href="./index.html">Index</a> | 
+                    <a href="./home.html">Home</a>
+                    <div>Netflix</div>
+                    <div>
+                        <SearchBar />
+                    </div>
+                    <select>
+                        <option value="en">English</option>
+                        <option value="ko">Korean</option>
+                    </select>
+                    <button>Sign In</button>
+                </nav>
+            );
+        }
+        const SearchBar = () => {
+            return (
+                <div>
+                    <input type="text" placeholder="Search..." />
+                    <button>Search</button>
+                </div>
+            );
+        }
+        function Footer() {
+            return (
+                <footer>
+                    <p>&copy; 2024 Netflix, Inc.</p>
+                </footer>
+            );
+        }
+
         ReactDOM.render(
-            <h1>Welcome to React</h1>,
+            <main> <Navbar/>
+                <Login/>
+                <Footer/>
+                </main>,
             document.getElementById('root')
         );
     </Script>
 </head>
 <body>
-    <h2>Home Page</h2>
+    
     <noscript>Please enable JavaScript on your browser</noscript>
     <div id="root"></div>
 </body>
